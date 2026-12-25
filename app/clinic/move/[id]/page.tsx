@@ -18,7 +18,7 @@ export default async function Move({ params, searchParams }: { params: Promise<{
   return (
     <div className="sheet">
       <h1>{t('غيّر الميعاد', 'Change the time')}</h1>
-      <p>{b.name}، {showDay(b.day, lang)}، {showMin(b.slot, lang)}</p>
+      <p>{b.name}{t('، ', ', ')}{showDay(b.day, lang)}{t('، ', ', ')}{showMin(b.slot, lang)}</p>
       <DayLinks {...choice} base={`/clinic/move/${id}`} />
       <MoveForm key={choice.day} id={id} day={choice.day} slots={choice.slots} />
     </div>

@@ -27,7 +27,7 @@ export default async function MyTurn() {
           {bookings.map((b) => (
             <li key={b.token}><Link href={`/v/${b.token}`} prefetch={false}>
               <b className="mini">{num(b.number, lang)}</b>
-              <span><strong>{b.name}</strong>{showDay(b.day, lang)}، {showMin(b.slot, lang)}</span>
+              <span><strong>{b.name}</strong>{showDay(b.day, lang)}{t('، ', ', ')}{showMin(b.slot, lang)}</span>
             </Link></li>
           ))}
         </ul>

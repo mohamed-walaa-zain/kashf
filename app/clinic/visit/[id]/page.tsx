@@ -30,7 +30,7 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
     <div className="visit">
       <div className="day-head">
         <div className="visit-who"><b className="mini">{num(a.number, lang)}</b>
-          <div><h1>{a.name}</h1><p>{age !== null && t(`${num(age, lang)} سنة، `, `Age ${age}, `)}{a.kind === 'new' ? t('كشف جديد', 'new visit') : t('استشارة', 'follow-up')}، {showDay(a.day, lang)} {showMin(a.slot, lang)}</p></div></div>
+          <div><h1>{a.name}</h1><p>{age !== null && t(`${num(age, lang)} سنة، `, `Age ${age}, `)}{a.kind === 'new' ? t('كشف جديد', 'new visit') : t('استشارة', 'follow-up')}{t('، ', ', ')}{showDay(a.day, lang)} {showMin(a.slot, lang)}</p></div></div>
         {a.signed && <Link className="button" href={`/clinic/visit/${id}/rx`} prefetch={false}>{t('اطبع الروشتة', 'Print prescription')}</Link>}
       </div>
       {file.medical.allergies && <p className="allergy"><strong>{t('حساسية من:', 'Allergic to:')}</strong> <span dir="auto">{file.medical.allergies}</span></p>}

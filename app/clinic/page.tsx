@@ -33,7 +33,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
         <b className="mini">{n(r.number)}</b>
         <div className="row-who">
           <Link href={`/clinic/patients/${r.patient_id}`} prefetch={false}>{r.name}</Link>
-          <span>{showMin(r.slot, lang)}، {r.kind === 'new' ? t('كشف', 'New visit') : t('استشارة', 'Follow-up')}
+          <span>{showMin(r.slot, lang)}{t('، ', ', ')}{r.kind === 'new' ? t('كشف', 'New visit') : t('استشارة', 'Follow-up')}
             {r.urgent && <em className="tag red">{t('مستعجل', 'Urgent')}</em>}
             {late && <em className="tag">{t('متأخر', 'Late')}</em>}
             {r.paid !== null && <em className="tag green">{t(`دفع ${n(r.paid)}`, `Paid ${n(r.paid)}`)}</em>}

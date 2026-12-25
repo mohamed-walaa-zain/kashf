@@ -48,7 +48,7 @@ export default async function Patient({ params }: { params: Promise<{ id: string
       </>}
       <section><h2>{t('المواعيد', 'Bookings')}</h2>
         <table className="hours"><tbody>{bookings.map((b) => (
-          <tr key={b.id}><th scope="row">{showDay(b.day, lang)}، {showMin(b.slot, lang)}</th><td>{status[b.status]}</td></tr>))}</tbody></table>
+          <tr key={b.id}><th scope="row">{showDay(b.day, lang)}{t('، ', ', ')}{showMin(b.slot, lang)}</th><td>{status[b.status]}</td></tr>))}</tbody></table>
       </section>
       {!doctor && <p className="hint">{t('الملف الطبي بيظهر للدكتور بس.', 'Only the doctor can see the medical file.')}</p>}
     </div>

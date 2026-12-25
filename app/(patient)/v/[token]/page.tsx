@@ -82,7 +82,7 @@ export default async function Turn({ params }: { params: Promise<{ token: string
         <h2>{t('تفاصيل الحجز', 'Booking details')}</h2>
         <dl>
           <dt>{t('الاسم', 'Name')}</dt><dd>{b.name}</dd>
-          <dt>{t('الميعاد', 'Time')}</dt><dd>{showDay(b.day, lang)}، {showMin(b.slot, lang)}</dd>
+          <dt>{t('الميعاد', 'Time')}</dt><dd>{showDay(b.day, lang)}{t('، ', ', ')}{showMin(b.slot, lang)}</dd>
           <dt>{b.kind === 'new' ? t('كشف جديد', 'New visit') : t('استشارة', 'Follow-up')}</dt><dd>{t(`${n(b.fee)} جنيه`, `EGP ${n(b.fee)}`)}</dd>
           <dt>{t('العنوان', 'Address')}</dt><dd>{lang === 'ar' ? clinic.address_ar : clinic.address_en}</dd>
           <dt>{t('الكود', 'Code')}</dt><dd><bdi className="code">{b.code}</bdi></dd>

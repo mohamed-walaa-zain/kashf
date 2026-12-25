@@ -73,8 +73,8 @@ export function BookForm({ days, prices, startKind }: { days: Day[]; prices: Rec
             ({ token }) => router.push(`/v/${token}`));
         }}>
           <p className="summary">
-            <span>{kind === 'new' ? t('كشف جديد', 'New visit') : t('استشارة', 'Follow-up')}، {prices[kind]}</span>
-            <strong>{chosen.name} {chosen.date}، {time.label}</strong>
+            <span>{kind === 'new' ? t('كشف جديد', 'New visit') : t('استشارة', 'Follow-up')}{t('، ', ', ')}{prices[kind]}</span>
+            <strong>{chosen.name} {chosen.date}{t('، ', ', ')}{time.label}</strong>
           </p>
           <label>{t('اسم المريض بالكامل', 'Patient’s full name')}<input name="name" autoComplete="name" required minLength={2} maxLength={80} /></label>
           <label>{t('رقم الموبايل', 'Mobile number')}<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={20} dir="ltr" placeholder="01xxxxxxxxx" /></label>
