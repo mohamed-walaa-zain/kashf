@@ -53,7 +53,7 @@ export async function setLang(lang: string) {
 
 async function ensureOwnClinic() {
   if (await hasOwnClinic()) return;
-  await limit('demo', await clientIp(), 12, 60);
+  await limit('demo', await clientIp(), 30, 15);
   const id = await newSandbox(sql, await getLang());
   if (!id) throw new Problem('busy_demo');
   await setDemoClinic(id);
@@ -63,7 +63,7 @@ export async function enterDemo(role: 'doctor' | 'reception', fresh = false): Pr
   if (!DEMO) return { ok: false, code: 'demo', error: '' };
   const result = await run(async () => {
     if (fresh) {
-      await limit('demo', await clientIp(), 12, 60);
+      await limit('demo', await clientIp(), 30, 15);
       const id = await newSandbox(sql, await getLang());
       if (!id) throw new Problem('busy_demo');
       await setDemoClinic(id);
