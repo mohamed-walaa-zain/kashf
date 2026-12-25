@@ -330,6 +330,6 @@ dialog::backdrop { background: var(--veil); }
   .top, .demo-bar, .no-print { display: none !important; }
   body { background: var(--paper); }
   .staff main { width: 100%; padding: 0; }
-  .paper { width: 100%; min-height: 185mm; padding: 0; box-shadow: none; print-color-adjust: exact; }
+  .paper { width: 100%; min-height: 185mm; padding: 6mm 0 0; box-shadow: none; print-color-adjust: exact; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
