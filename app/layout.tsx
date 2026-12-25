@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   applicationName: 'Kashf',
   appleWebApp: { capable: true, title: 'كشف', statusBarStyle: 'default' },
   formatDetection: { telephone: false },
+  openGraph: { type: 'website', title: 'Kashf: a doctor’s clinic as a phone app', siteName: 'Kashf' },
+  twitter: { card: 'summary_large_image' },
 };
 export const viewport: Viewport = {
   width: 'device-width', initialScale: 1, viewportFit: 'cover',
